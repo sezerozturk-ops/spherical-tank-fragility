@@ -90,3 +90,26 @@ ord_search.fit(X_train_sc, y_train)
 evaluate("Ordinal Logistic Regression", ord_search.predict(X_test_sc))
 
 print("\nSelected model (highest macro-F1): Random Forest")
+
+# --- Supplementary metrics for the selected model (Random Forest): ---
+# --- AUROC (one-vs-rest, per class and macro-averaged) and MCC,       ---
+# --- both robust to the class imbalance discussed in Section 3.1.    ---
+from sklearn.metrics import roc_auc_score, matthews_corrcoef
+
+rf_best = rf_search.best_estimator_
+y_pred_rf = rf_best.predict(X_test)
+y_proba_rf = rf_best.predict_proba(X_test)
+
+auroc_macro = roc_auc_score(y_test, y_proba_rf, multi_class="ovr", average="macro")
+mcc = matthews_corrcoef(y_test, y_pred_rf)
+
+print("\n=== Supplementary metrics (Random Forest, Table 5) ===")
+print(f"Macro-averaged AUROC (OvR): {auroc_macro:.3f}")
+print(f"Matthews Correlation Coefficient (MCC): {mcc:.3f}")
+
+print("\nPer-class AUROC (one-vs-rest):")
+for i, ds in enumerate(["DS1", "DS2", "DS3", "DS4", "DS5"]):
+    y_test_bin_i = (y_test == i).astype(int)
+    auc_i = roc_auc_score(y_test_bin_i, y_proba_rf[:, i])
+    print(f"  {ds}: {auc_i:.3f}")
+
