@@ -66,7 +66,7 @@ pip install pandas numpy scikit-learn xgboost mord shap scipy statsmodels
 ```bash
 cd code
 python 01_multicollinearity_analysis.py    # VIF analysis (Table 3)
-python 02_model_benchmarking.py            # Classifier benchmarking (Table 4)
+python 02_model_benchmarking.py            # Classifier benchmarking (Table 4) + AUROC/MCC (Table 5)
 python 03_feature_importance.py            # Feature importance (Table 6, Figure 4)
 python 04_fragility_curve_estimation.py    # Fragility curve parameters (Table 7)
 ```
