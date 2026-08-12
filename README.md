@@ -54,11 +54,12 @@ mord
 shap
 scipy
 statsmodels
+numdifftools
 ```
 
 Install with:
 ```bash
-pip install pandas numpy scikit-learn xgboost mord shap scipy statsmodels
+pip install pandas numpy scikit-learn xgboost mord shap scipy statsmodels numdifftools
 ```
 
 ### Running the analysis
@@ -69,6 +70,7 @@ python 01_multicollinearity_analysis.py    # VIF analysis (Table 3)
 python 02_model_benchmarking.py            # Classifier benchmarking (Table 4) + AUROC/MCC (Table 5)
 python 03_feature_importance.py            # Feature importance (Table 6, Figure 4)
 python 04_fragility_curve_estimation.py    # Fragility curve parameters (Table 7)
+python 05_mle_confidence_intervals.py      # 95% CI for theta/beta (Table 7)
 ```
 
 All four scripts read `../data/dataset.csv` and print their results to stdout
