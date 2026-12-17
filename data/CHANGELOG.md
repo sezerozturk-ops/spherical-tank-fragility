@@ -8,7 +8,7 @@
 ## Kahramanmaraş PGA labels (Nov 11)
 PGA recomputed as the larger of the two applied horizontal components (peak / 981 cm/s²) from the supplied Excel/AFAD files for stations 2708, 2718, 3126, 3129, 3123, 3139, 4615 and 2712. Previous labels did not match any applied component for 2708, 3126, 3129, 3123 (and were the E component for 2718, 3139, 4615).
 - 2712: full-record peak used (0.6038 g, E). Excel sheet carries the note "Analize 35 saniye alındı?" — if only the first 35 s were applied, PGA would be 0.195 g. UNRESOLVED.
-- 3137 (label 0.6831) and NAR (label 0.6916): not matching supplied files (3137 E 0.762/N 0.434; NAR E 0.590/N 0.659); applied versions unrecoverable (hard drives lost in 2023) -> labels kept, sensitivity test with file values planned.
+- 3137 (label 0.6831) and NAR (label 0.6916): not matching supplied files (3137 E 0.762/N 0.434; NAR E 0.590/N 0.659); applied versions unrecoverable (hard drives lost in 2023) -> labels kept. Sensitivity test done (RF, main input set, record-grouped 5-fold CV, 10 repetitions, PGA of both records replaced by file values): all metrics changed by <=0.001 (acc 0.7731 -> 0.7728, bal. acc 0.6416 -> 0.6407, macro-F1 0.6150 -> 0.6142, MCC 0.6802 -> 0.6798).
 
 ## Intensity measures (Nov 12) — see ../IM/
 All 116 records now have time histories processed: Sa,gm / Sa,max at each tank's liquid-filled T1 (5 % damping, Nigam-Jennings), average Sa (0.2T–1.5T, 8 periods), Arias intensity, PGV.

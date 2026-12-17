@@ -1,6 +1,6 @@
 # Spherical storage tank seismic fragility – dataset and analysis code (revised version)
 
-Data and code accompanying: "Seismic Fragility Assessment of Spherical Storage Tanks Using a Benchmarked Random Forest Surrogate Model" (revision of AJSE-D-26-11130).
+Data and code accompanying: "Benchmarking Machine Learning Surrogates for Seismic Damage and Fragility Assessment of Spherical Storage Tanks" (revision of AJSE-D-26-11130).
 
 ## Contents
 - `data/dataset.csv` – 696 finite-element analyses (6 tank configurations x 116 ground-motion records): tank parameters, PGA, earthquake type, maximum plastic strain (PEEQ), damage state (DS1-DS5; thresholds 1/2/3/5 % strain).
